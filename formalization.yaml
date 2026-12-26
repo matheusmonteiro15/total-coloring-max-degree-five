@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Kostochka's Theorem: Total Coloring of Multigraphs with Maximum Degree at Most Five"
+  description: >-
+    Complete, sorry-free Lean 4 / Mathlib formalization of A. V. Kostochka's theorem (1996)
+    that every loopless finite multigraph of maximum degree at most 5 is totally 7-colorable
+    (Discrete Math. 162, 199-214), together with Kostochka's Theorem 1 (loopless multigraphs
+    with maximum degree at most 4 are totally 6-colorable), Theorem 2 (loopless 5-regular
+    multigraphs with a perfect matching are totally 7-colorable), the Rosenfeld-Vijayaditya
+    theorem (1971) for simple graphs with maximum degree at most 3, and the Borodin (1976) /
+    Kronk-Mitchem (1975) vertex-arboricity theorem for connected graphs of maximum degree at
+    most 4 not isomorphic to K_5. Yields a complete proof of the verbatim formal-conjectures
+    target TotalColoringConjecture.total_coloring_conjecture.variants.maxDegree_le_five.
+  authors:
+    - "Matheus Cavalcante Monteiro"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Matheus Cavalcante Monteiro"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C70"]
+
+sources:
+  - title: "The total chromatic number of any multigraph with maximum degree five is at most seven"
+    authors:
+      - "A. V. Kostochka"
+    type: "paper"
+    location: "Discrete Math. 162 (1996), 199-214"
+    relationship: "closely-follows"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Primary source for Theorems 1, 2, and 3 and Lemmas 1-8: balanced Eulerian edge
+      partitions, good edge-colorings via Kempe chains (Lemma 3), total 6-coloring for
+      Delta <= 4 (Theorem 1), minimal 5-regular decomposition into (pi, V_1, V_2, F_1, F_2, F_3)
+      (Lemma 5), 6-stage total 7-coloring of 5-regular multigraphs with a perfect matching
+      (Theorem 2), and Tutte 3-edge-cut reduction to general Delta <= 5 multigraphs (Theorem 3).
+  - title: "On the total coloring of certain graphs"
+    authors:
+      - "M. Rosenfeld"
+    type: "paper"
+    location: "Israel J. Math. 9 (1971), 396-402"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Establishes that every simple graph of maximum degree at most 3 is totally 5-colorable.
+  - title: "On total chromatic number of a graph"
+    authors:
+      - "N. Vijayaditya"
+    type: "paper"
+    location: "J. London Math. Soc. (2) 3 (1971), 405-408"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Independent proof that every simple graph of maximum degree at most 3 satisfies
+      chi''(G) <= 5.
+  - title: "On decomposition of graphs into degenerate subgraphs"
+    authors:
+      - "O. V. Borodin"
+    type: "paper"
+    location: "Metody Diskretn. Analiz. 28 (1976), 3-11"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that every connected simple graph with maximum degree at most 4 not isomorphic
+      to K_5 decomposes into two induced forests (vertex arboricity <= 2), used in Kostochka's
+      Theorem 1.
+  - title: "Critical point-arboritic graphs"
+    authors:
+      - "H. V. Kronk"
+      - "J. Mitchem"
+    type: "paper"
+    location: "J. London Math. Soc. (2) 9 (1975), 459-466"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Independent proof of the Brooks-type vertex-arboricity theorem for Delta <= 4.
+  - title: "formal-conjectures: FormalConjectures/Wikipedia/TotalColoringConjecture.lean"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Wikipedia/TotalColoringConjecture.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Wikipedia/TotalColoringConjecture.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Verbatim source (Apache-2.0) of TotalColoringConjecture.total_coloring_conjecture.variants.maxDegree_le_five
+      and (via FormalConjecturesForMathlib/Combinatorics/SimpleGraph/TotalColouring.lean)
+      SimpleGraph.IsTotalColoring, SimpleGraph.TotalColorable, and SimpleGraph.totalChromaticNumber.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Wikipedia/TotalColoringConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies TotalColoringConjecture.total_coloring_conjecture.variants.maxDegree_le_five
+      and the SimpleGraph total-coloring definitions verbatim from formal-conjectures and
+      supplies a complete sorry-free Lean 4 / Mathlib proof alongside the full multigraph
+      theorems of Kostochka (1996) and supporting results.
+
+status:
+  scope: >-
+    Proves all six theorems in Challenge.lean in full: Kostochka's Theorems 1, 2, and 3
+    (1996) for loopless finite multigraphs of maximum degree <= 4 and <= 5, Rosenfeld-Vijayaditya
+    (1971) for simple graphs of maximum degree <= 3, Borodin (1976) / Kronk-Mitchem (1975)
+    vertex arboricity <= 2 for connected graphs with Delta <= 4 not isomorphic to K_5, and
+    the verbatim formal-conjectures target total_coloring_conjecture.variants.maxDegree_le_five.
+    Does not resolve the general Total Coloring Conjecture for Delta >= 6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI agent formalized all nine modules of the proof in Lean 4 / Mathlib (Defs, SmallDegree,
+        BrooksArboricity, Eulerian, GoodColoring, DegreeFour, FiveRegularDecomp,
+        FiveRegularColoring, DegreeFive) and verified compilation (lake --wfail build),
+        standard axioms, metadata schema, and 3-kernel lake comparator checks locally.
+      cost:
+        wall_time: "under 6 hours (2026-12-26)"
+        spend_usd: "subscription-based"
+        hardware: "local machine (WSL2 Ubuntu 24.04)"
+      prompting_notes: >-
+        Human maintainer selected the Total Coloring Conjecture (maxDegree_le_five variant)
+        from formal-conjectures, supplied Kostochka's 1996 Discrete Mathematics paper, and
+        reviewed the standalone Palomar repository before publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author selected the problem, supplied Kostochka (1996), reviewed the packaged
+    repository, and controls publication; the AI agent formalized the Lean 4 proof across nine
+    modules and ran local build, axiom, metadata, and 3-kernel Comparator verification.
+
+fidelity:
+  divergences: >-
+    None known. The SimpleGraph total-coloring definitions and
+    total_coloring_conjecture.variants.maxDegree_le_five in Challenge.lean are copied verbatim
+    from google-deepmind/formal-conjectures. For the multigraph theorems, a finite multigraph
+    is represented as a structure Multigraph V E with incidence map ends : E -> Sym2 V.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanically verified in Lean 4 against Mathlib (zero sorry, zero warnings under
+    lake --wfail build, only standard axioms propext, Classical.choice, Quot.sound) and
+    checked via lake comparator across Lean's kernel, NanoDa, and con-ron comparing
+    Solution against Challenge.
+
+alignment:
+  namespace: "TotalColoringConjecture"
+  statements:
+    - source: "Kostochka (1996); Rosenfeld (1971); Vijayaditya (1971); formal-conjectures Wikipedia/TotalColoringConjecture.lean"
+      lean: "TotalColoringConjecture.total_coloring_conjecture.variants.maxDegree_le_five"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact verbatim match with formal-conjectures."
+    - source: "Kostochka (1996), Theorem 3"
+      lean: "TotalColoringConjecture.kostochka_multigraph_maxDegree_le_five"
+      module: "Challenge"
+      status: "proved"
+      note: "Every loopless finite multigraph with maximum degree at most 5 is totally 7-colorable."
+    - source: "Kostochka (1996), Theorem 2"
+      lean: "TotalColoringConjecture.kostochka_five_regular_perfect_matching"
+      module: "Challenge"
+      status: "proved"
+      note: "Every loopless 5-regular finite multigraph with a perfect matching is totally 7-colorable."
+    - source: "Kostochka (1996), Theorem 1"
+      lean: "TotalColoringConjecture.kostochka_multigraph_maxDegree_le_four"
+      module: "Challenge"
+      status: "proved"
+      note: "Every loopless finite multigraph with maximum degree at most 4 is totally 6-colorable."
+    - source: "Rosenfeld (1971); Vijayaditya (1971)"
+      lean: "TotalColoringConjecture.rosenfeld_vijayaditya_maxDegree_le_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Every finite simple graph with maximum degree at most 3 is totally 5-colorable."
+    - source: "Borodin (1976); Kronk-Mitchem (1975)"
+      lean: "TotalColoringConjecture.borodin_kronk_mitchem_vertex_arboricity"
+      module: "Challenge"
+      status: "proved"
+      note: "Every connected finite simple graph with maximum degree at most 4 not isomorphic to K_5 partitions into two induced forests."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the formalized total-coloring definitions and
+  target statement; PalomarRegistry/PalomarTemplate for the repository template and verification
+  checks.

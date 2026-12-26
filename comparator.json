@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TotalColoringConjecture.total_coloring_conjecture.variants.maxDegree_le_five",
+    "TotalColoringConjecture.kostochka_multigraph_maxDegree_le_five",
+    "TotalColoringConjecture.kostochka_five_regular_perfect_matching",
+    "TotalColoringConjecture.kostochka_multigraph_maxDegree_le_four",
+    "TotalColoringConjecture.rosenfeld_vijayaditya_maxDegree_le_three",
+    "TotalColoringConjecture.borodin_kronk_mitchem_vertex_arboricity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
